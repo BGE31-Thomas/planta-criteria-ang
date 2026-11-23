@@ -1,11 +1,42 @@
-@for (serie of series(); track serie.id) {
-    <h3>{{serie.intitule}}</h3>
-    <button
-        mat-flat-button
-        type="button"
-        (click)="moveToCollection(serie)"
-      >
-        <mat-icon>edit</mat-icon>
-        {{labels.look}}
-      </button>
-}
+<div class="series-body">
+
+  <h1>Mes collections</h1>
+
+  <div class="series-grid">
+
+    @for (serie of series(); track serie.id) {
+
+      <mat-card appearance="outlined" class="serie-card">
+
+        <mat-card-content>
+
+          <h2>{{ serie.intitule }}</h2>
+
+          <p>
+            <mat-icon>place</mat-icon>
+            {{ serie.lieu }}
+          </p>
+
+          <p>
+            <mat-icon>calendar_today</mat-icon>
+            {{ serie.date | date:'dd/MM/yyyy' }}
+          </p>
+
+          <button
+            mat-flat-button
+            type="button"
+            (click)="moveToCollection(serie)"
+          >
+            <mat-icon>edit</mat-icon>
+            {{ labels.look }}
+          </button>
+
+        </mat-card-content>
+
+      </mat-card>
+
+    }
+
+  </div>
+
+</div>

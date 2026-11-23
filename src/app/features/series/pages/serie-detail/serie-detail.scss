@@ -1,10 +1,13 @@
 .serie-header {
   margin-bottom: 24px;
+  margin-left:2%;
+  margin-right:2%;
 }
 
 .serie-header h1 {
   color: #00674F;
   margin-bottom: 16px;
+
 }
 
 .serie-header p {
@@ -14,8 +17,10 @@
   margin: 6px 0;
 }
 
-mat-accordion {
+mat-accordion,h2 {
   display: block;
+  margin-left:2%;
+  margin-right:2%;
 }
 
 mat-expansion-panel {

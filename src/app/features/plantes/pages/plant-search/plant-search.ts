@@ -24,6 +24,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { PlantSearch } from '../../models/PlantSearch';
 import { PlantService } from '../../services/PlantService';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { Labels } from '../../../../utils/Labels';
 
 
 
@@ -36,7 +39,10 @@ import { PlantService } from '../../services/PlantService';
     MatInputModule,
     MatAutocompleteModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatCardModule,
+    MatIconModule,
+    MatButtonModule
   ],
   templateUrl: './plant-search.html',
   styleUrl: './plant-search.scss'
@@ -52,6 +58,8 @@ export class PlantSearchComponent {
   readonly suggestions = signal<PlantSearch[]>([]);
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
+
+  readonly labels = new Labels()
 
   constructor() {
     this.searchControl.valueChanges.pipe(
@@ -122,5 +130,9 @@ export class PlantSearchComponent {
       plant.id,
       plant.slug
     ]);
+  }
+
+  moveToSeries(){
+    this.router.navigate(['/series']);
   }
 }

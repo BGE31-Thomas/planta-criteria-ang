@@ -5,11 +5,18 @@ import { Labels } from '../../../../utils/Labels';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
+import { DatePipe } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   imports: [
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatIconModule,
+    MatCardModule,
+    MatChipsModule,
+    DatePipe
   ],
   selector: 'app-serie-list',
   styleUrl: './serie-list.scss',

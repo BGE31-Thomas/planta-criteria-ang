@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 
@@ -15,6 +15,7 @@ import { StatutService } from '../../../statuts/services/StatutService';
 import { SerieDetail } from '../../models/SerieDetail';
 import { SerieService } from '../../services/SerieService';
 import { ObservationCritere } from '../../../observations/models/ObservationCritere';
+import { Source } from '../../../sources/models/Source';
 
 @Component({
   selector: 'app-serie-detail',
@@ -47,8 +48,39 @@ export class SerieDetailPage implements OnInit {
   // Identifiants des critères en cours d'enregistrement
   enregistrement = signal<number[]>([]);
 
-  ngOnInit(): void {
+  regrouperParSource(observationsCritere: ObservationCritere[]) {
+    const groupes = new Map<number, {
+      source: Source;
+      criteres: ObservationCritere[];
+    }>();
 
+    observationsCritere.forEach(item => {
+      const source = item.critere.source;
+
+      if (!source) return;
+
+      if (!groupes.has(source.id)) {
+        groupes.set(source.id, {
+          source,
+          criteres: []
+        });
+      }
+
+      groupes.get(source.id)!.criteres.push(item);
+    });
+
+    return Array.from(groupes.values())
+      .map(groupe => ({
+        ...groupe,
+        criteres: groupe.criteres.sort(
+          (a, b) => a.critere.id - b.critere.id
+        )
+      }))
+      .sort((a, b) => a.source.id - b.source.id);
+  }
+
+  ngOnInit(): void {
+    
     const id = Number(this.route.snapshot.paramMap.get('id'));
     const slug = this.route.snapshot.paramMap.get('slug') || '';
 
@@ -142,54 +174,8 @@ export class SerieDetailPage implements OnInit {
           );
         })
       )
-      .subscribe({
-
-        next: resultat => {
-
-          // Mise à jour du statut uniquement après confirmation serveur
-          /* this.mettreAJourStatut(
-            item.id,
-            resultat.statut
-          ); */
-
-        },
-
-        error: () => {
-
-          this.erreur.set(
-            'La modification du statut a échoué. Veuillez réessayer.'
-          );
-
-        }
-
-      });
+      .subscribe();
   }
 
-  /**
-   * Mise à jour immuable du statut dans le signal
-   */
-  /* private mettreAJourStatut(
-    observationCritereId: number,
-    statut: Statut
-  ): void {
-
-    this.serie.update(serie => {
-    if (!serie) {
-      return null;
-    }
-
-    return {
-      ...serie,
-      observations: serie.observations.map(observation => ({
-        ...observation,
-        observationsCritere: observation.observationsCritere.map(item =>
-          item.id === observationCritereId
-            ? { ...item, statut }
-            : item
-        )
-      }))
-    };
-  });
-
-}  */
+  
 }

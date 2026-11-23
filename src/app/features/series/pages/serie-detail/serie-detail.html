@@ -48,48 +48,56 @@
         <div class="criteres">
 
           @for (
-            item of observation.observationsCritere;
-            track item.id
+            groupe of regrouperParSource(observation.observationsCritere);
+            track groupe.source.id
           ) {
 
-            <div class="critere-row">
+            <div class="source-groupe">
 
-              <div class="critere-description">
+              <h3>{{ groupe.source.titre }}</h3>
 
-                <strong>
-                  {{ item.critere.organe }}
-                </strong>
+              @for (item of groupe.criteres; track item.id) {
 
-                <p>
-                  {{ item.critere.description }}
-                </p>
+                <div class="critere-row">
 
-              </div>
+                  <div class="critere-description">
 
-              <mat-form-field appearance="outline">
+                    <strong>
+                      {{ item.critere.organe }}
+                    </strong>
 
-                <mat-label>Statut</mat-label>
+                    <p>
+                      {{ item.critere.description }}
+                    </p>
 
-                <mat-select
-                  [value]="item.statut.id"
-                  [disabled]="enregistrement().includes(item.id)"
-                  (selectionChange)="changerStatut(item, $event.value)"
-                >
+                  </div>
 
-                  @for (statut of statuts(); track statut.id) {
+                  <mat-form-field appearance="outline">
 
-                    <mat-option [value]="statut.id">
-                      {{ statut.libelle }}
-                    </mat-option>
+                    <mat-label>Statut</mat-label>
 
+                    <mat-select
+                      [value]="item.statut.id"
+                      [disabled]="enregistrement().includes(item.id)"
+                      (selectionChange)="changerStatut(item, $event.value)"
+                    >
+
+                      @for (statut of statuts(); track statut.id) {
+                        <mat-option [value]="statut.id">
+                          {{ statut.libelle }}
+                        </mat-option>
+                      }
+
+                    </mat-select>
+
+                  </mat-form-field>
+
+                  @if (enregistrement().includes(item.id)) {
+                    <mat-spinner diameter="20"></mat-spinner>
                   }
 
-                </mat-select>
+                </div>
 
-              </mat-form-field>
-
-              @if (enregistrement().includes(item.id)) {
-                <mat-spinner diameter="20"></mat-spinner>
               }
 
             </div>
