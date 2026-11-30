@@ -1,4 +1,4 @@
-.galerie-container {
+.dialog {
     display: flex;
     flex-direction: column;
     max-height: 85vh;
@@ -6,6 +6,7 @@
     margin-top: 0;
     margin-left: 2%;
     margin-right: 2%;
+    background-color:whitesmoke
 }
 
 h2 {
@@ -15,4 +16,31 @@ h2 {
 mat-form-field {
     display: block;
     width: 50%;
+}
+
+.btn-primary {
+    background-color: #009688 !important;
+    color: white !important;
+}
+
+.btn-primary:disabled {
+    background-color: #ccc !important;
+    color: #666 !important;
+}
+
+.mat-mdc-option{
+  background-color: white !important;
+}
+
+.mat-mdc-option:hover{
+  background-color: #00674F !important;
+  color: white;
+}
+
+mat-datepicker-toggle {
+    color: #009688;
+}
+
+mat-error{
+    color:red;
 }

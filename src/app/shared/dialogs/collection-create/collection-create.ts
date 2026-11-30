@@ -15,7 +15,6 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { SerieService } from '../../../features/series/services/SerieService';
-import { ObservationService } from '../../../features/observations/services/observationService';
 import { SerieObs } from '../../../features/series/models/SerieObs';
 
 
@@ -47,8 +46,6 @@ export class CollectionCreate implements OnInit {
   private communeService = inject(CommuneService);
 
   private serieService = inject(SerieService);
-
-  private observationService = inject(ObservationService);
 
   readonly data = inject<CollectionCreateData>(MAT_DIALOG_DATA);
 

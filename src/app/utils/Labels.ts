@@ -46,4 +46,5 @@ export class Labels {
     addToExistingCollection: string = "Ajouter à une collection existante";
     add: string = "Ajouter";
     look: string = "Voir";
+    backToCollections: string = "Retour aux collections"
 }

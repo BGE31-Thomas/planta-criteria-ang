@@ -1,14 +1,14 @@
-<div class="galerie-container">
+<div class="dialog">
      <button
       mat-icon-button
       type="button"
       (click)="fermerDialog()"
-      aria-label="Fermer la galerie"
+      aria-label="Fermer la fenêtre"
     >
       <mat-icon>close</mat-icon>
     </button>
   <!-- En-tête -->
-  <div class="galerie-header">
+  <div>
 
     <div>
       <h2>Créer une nouvelle collection</h2>
@@ -89,17 +89,16 @@
 
         <button
             mat-raised-button
-            color="primary"
+            class="btn-primary"
             type="submit"
             [disabled]="formulaire.invalid || enregistrement()"
         ><mat-icon>{{ enregistrement() ? 'hourglass_empty' : 'save' }}</mat-icon>
           <span>
             {{ enregistrement() ? labels.recordingProgress : labels.createCollection }}
-          </span></button>
+          </span>
+        </button>
 
     </form>
-   
-
 </div>
 
 

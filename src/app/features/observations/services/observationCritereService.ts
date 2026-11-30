@@ -6,18 +6,18 @@ import { ObservationCritere } from "../models/ObservationCritere";
 
 @Service()
 export class ObservationCritereService {
-    private GET_ALL_URL = environment.java_server+'/api/observationsCritere';
+    private GET_ALL_URL = environment.java_server+'/api/Critere';
     private http = inject(HttpClient);
 
     updateStatut(
-      id: number,
-      slug: string,
-      statutId: number
-    ): Observable<ObservationCritere> {
+          id: number,
+          slug: string,
+          statutId: number
+        ): Observable<ObservationCritere> {
 
-      return this.http.get<ObservationCritere>(
-        `${this.GET_ALL_URL}/${id}/${slug}/statut/${statutId}`,{}
-      );
-}
+          return this.http.get<ObservationCritere>(
+            `${this.GET_ALL_URL}/${id}/${slug}/statut/${statutId}`,{}
+          );
+    }
     
 }

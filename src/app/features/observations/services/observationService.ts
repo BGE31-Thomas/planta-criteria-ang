@@ -12,35 +12,10 @@ export class ObservationService {
     private GET_ALL_URL = environment.java_server+'/api/observations';
     private http = inject(HttpClient);
 
-    getAllBySerie(serie: SerieUpdEdit): Observable<ObservationUpdEdit[]> {
-        return this.http.post<IObservationUpdEdit[]>(this.GET_ALL_URL,serie,{}).pipe(
-            shareReplay(1),
-            map(observationsJsonArray => {
-            return observationsJsonArray.map<ObservationUpdEdit>(
-                observationJson => ObservationUpdEdit.fromJson(observationJson)
-            )
-            })
-        );
-    }
-    
-    get(id: number,slug:string): Observable<ObservationUpdEdit> {
-        return this.http.get<IObservationUpdEdit>(this.GET_ALL_URL + id + '/'+ slug,{}).pipe(
-            shareReplay(1),
-            map(observationJson => ObservationUpdEdit.fromJson(observationJson))
-        );
-    }
-
     add(observation: ObservationUpdEdit): Observable<ObservationUpdEdit> {
         return this.http.post<IObservationUpdEdit>(this.GET_ALL_URL, observation.toJson(),{}).pipe(
             map(observationJson => ObservationUpdEdit.fromJson(observationJson))
         );
     }
 
-    update(observation: ObservationUpdEdit): Observable<ObservationUpdEdit> {
-    const route = this.GET_ALL_URL + observation.id + '/' + observation.slug;
-    
-    return this.http.put<IObservationUpdEdit>(route, observation.toJson(),{}).pipe(
-        map(observationJson => ObservationUpdEdit.fromJson(observationJson))
-    );
-    }
 }

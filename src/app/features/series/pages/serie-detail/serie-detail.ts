@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSelectModule } from '@angular/material/select';
@@ -16,6 +16,8 @@ import { SerieDetail } from '../../models/SerieDetail';
 import { SerieService } from '../../services/SerieService';
 import { ObservationCritere } from '../../../observations/models/ObservationCritere';
 import { Source } from '../../../sources/models/Source';
+import { Labels } from '../../../../utils/Labels';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-serie-detail',
@@ -27,7 +29,9 @@ import { Source } from '../../../sources/models/Source';
     MatFormFieldModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    DatePipe
+    DatePipe,
+    RouterModule,
+    MatButtonModule
   ],
   templateUrl: './serie-detail.html',
   styleUrl: './serie-detail.scss'
@@ -38,7 +42,7 @@ export class SerieDetailPage implements OnInit {
   private serieService = inject(SerieService);
   private observationCritereService = inject(ObservationCritereService);
   private statutService = inject(StatutService);
-
+  labels = new Labels();
   serie = signal<SerieDetail | null>(null);
   statuts = signal<Statut[]>([]);
 

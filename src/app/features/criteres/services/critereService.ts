@@ -25,13 +25,7 @@ export class CritereService {
         );
     }
     
-    get(critere: CritereUpdEdit): Observable<CritereUpdEdit> {
-        return this.http.get<ICritereUpdEdit>(this.GET_ALL_URL + '/' + critere.id + '/'+ critere.slug,{}).pipe(
-            shareReplay(1),
-            map(critereJson => CritereUpdEdit.fromJson(critereJson))
-        );
-    }
-
+    
     add(critere: CritereUpdEdit): Observable<CritereUpdEdit> {
         return this.http.post<ICritereUpdEdit>(this.GET_ALL_URL, critere.toJson(),{}).pipe(
             map(critereJson => CritereUpdEdit.fromJson(critereJson))
