@@ -1,0 +1,32 @@
+<div class="verify-container">
+
+  <mat-card>
+
+    @if (loading()) {
+
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Vérification de votre compte...</p>
+
+    } @else {
+
+      @if (success()) {
+        <mat-icon class="success-icon">check_circle</mat-icon>
+      } @else {
+        <mat-icon class="error-icon">error</mat-icon>
+      }
+
+      <h2>{{ success() ? 'Compte activé !' : 'Confirmation impossible' }}</h2>
+
+      <p>{{ message() }}</p>
+
+      @if (success()) {
+        <button mat-flat-button (click)="goToLogin()">
+          Se connecter
+        </button>
+      }
+
+    }
+
+  </mat-card>
+
+</div>

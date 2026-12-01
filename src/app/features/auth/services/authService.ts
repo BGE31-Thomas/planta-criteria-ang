@@ -193,4 +193,24 @@ export class AuthService {
     });
     this.userState.set(null);
   }
+
+  register(data: {
+    email: string;
+    username: string;
+    password: string;
+  }) {
+    return this.http.post(
+      `${environment.java_server}/api/auth/register`,
+      data
+    );
+  }
+
+  verifyAccount(token: string) {
+    return this.http.get<{ message: string }>(
+      `${environment.java_server}/api/auth/verify`,
+      {
+        params: { token }
+      }
+    );
+  }
 }

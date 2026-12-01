@@ -49,6 +49,18 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/series/pages/serie-list/serie-list')
             .then(m => m.SerieList)
+    },
+    {
+        path: 'register',
+        loadComponent: () =>
+            import('./features/auth/pages/register/register')
+            .then(m => m.Register)
+    },
+    {
+        path: 'auth/verify',
+        loadComponent: () =>
+            import('./features/auth/pages/verify/verify')
+            .then(m => m.Verify)
     }
   
 ];
