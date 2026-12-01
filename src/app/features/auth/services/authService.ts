@@ -45,6 +45,8 @@ export class AuthService {
 
   readonly currentUser = this.userState.asReadonly();
 
+  private readonly apiUrl = `${environment.java_server}/api/auth`;
+
   private expirationTimer: ReturnType<typeof setTimeout> | null = null;
 
   startExpirationTimer(): void {
@@ -200,17 +202,31 @@ export class AuthService {
     password: string;
   }) {
     return this.http.post(
-      `${environment.java_server}/api/auth/register`,
+      `register`,
       data
     );
   }
 
   verifyAccount(token: string) {
     return this.http.get<{ message: string }>(
-      `${environment.java_server}/api/auth/verify`,
+      `${this.apiUrl}/verify`,
       {
         params: { token }
       }
+    );
+  }
+
+  forgotPassword(email: string) {
+    return this.http.post<{ message: string }>(
+      `${this.apiUrl}/forgot-password`,
+      { email }
+    );
+  }
+
+  resetPassword(token: string, password: string) {
+    return this.http.post<{ message: string }>(
+      `${this.apiUrl}/reset-password`,
+      { token, password }
     );
   }
 }

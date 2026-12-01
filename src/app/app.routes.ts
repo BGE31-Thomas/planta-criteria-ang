@@ -10,7 +10,7 @@ export const routes: Routes = [
             .then(m => m.LoginComponent)
     },
     {
-        path: 'login',
+        path: 'auth/login',
         loadComponent: () =>
         import('./features/auth/pages/login/login')
             .then(m => m.LoginComponent)
@@ -51,7 +51,7 @@ export const routes: Routes = [
             .then(m => m.SerieList)
     },
     {
-        path: 'register',
+        path: 'auth/register',
         loadComponent: () =>
             import('./features/auth/pages/register/register')
             .then(m => m.Register)
@@ -61,6 +61,18 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/auth/pages/verify/verify')
             .then(m => m.Verify)
+    },
+    {
+        path: 'auth/forgot-password',
+        loadComponent: () =>
+            import('./features/auth/pages/forgot-password/forgot-password')
+            .then(m => m.ForgotPassword)
+    },
+    {
+        path: 'auth/reset-password',
+        loadComponent: () =>
+            import('./features/auth/pages/reset-password/reset-password')
+            .then(m => m.ResetPassword)
     }
   
 ];

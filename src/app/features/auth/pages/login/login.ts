@@ -6,7 +6,7 @@ import {
   Validators
 } from '@angular/forms';
 
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { finalize } from 'rxjs';
 
@@ -30,7 +30,8 @@ import { AuthService } from '../../services/authService';
     MatButtonModule,
     MatIconModule,
     MatCardModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    RouterLink
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss'
