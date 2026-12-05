@@ -10,6 +10,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 import { AdminService } from '../../services/AdminService';
 import { UserAdmin } from '../../models/UserAdmin';
+import { AuthService } from '../../../features/auth/services/authService';
 
 @Component({
   selector: 'app-users',
@@ -30,6 +31,7 @@ export class UsersComponent implements OnInit {
 
   private adminService = inject(AdminService);
   private snackBar = inject(MatSnackBar);
+  private readonly authService = inject(AuthService);
 
   users = signal<UserAdmin[]>([]);
 

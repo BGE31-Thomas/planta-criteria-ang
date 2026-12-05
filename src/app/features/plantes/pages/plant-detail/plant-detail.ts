@@ -39,6 +39,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { CritereGalerieComponent, CritereGalerieData } from '../../../../shared/dialogs/critere-galerie/critere-galerie';
 import { CollectionCreate, CollectionCreateData } from '../../../../shared/dialogs/collection-create/collection-create';
 import { ExistingCollectionDialog, ExistingCollectionDialogData } from '../../../../shared/dialogs/collection-existing/existing-collection';
+import { AuthService } from '../../../auth/services/authService';
 
 @Component({
   selector: 'app-plant-detail',
@@ -64,6 +65,7 @@ export class PlantDetailComponent implements OnInit {
   private readonly plantService = inject(PlantService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly critereService = inject(CritereService);
+  private readonly authService = inject(AuthService);
 
   readonly plant = signal<Plant>(new Plant());
   readonly loading = signal(true);

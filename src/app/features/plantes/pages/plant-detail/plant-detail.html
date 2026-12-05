@@ -160,7 +160,7 @@
           {{labels.criteres}}
         </h2>
 
-        @if (plant(); as p) {
+        @if (authService.hasRole('SUPER_ADMIN') &&plant(); as p) {
           <button
             mat-flat-button
             color="primary"
@@ -228,12 +228,14 @@
                   </th>
 
                   <td mat-cell *matCellDef="let critere">
-                    <button 
-                      mat-raised-button
-                      (click)="ouvrirFormulaireCritere(critere)"
-                       >
-                      <mat-icon>edit</mat-icon>
-                    </button>
+                    @if (authService.hasRole('SUPER_ADMIN')) {
+                      <button 
+                        mat-raised-button
+                        (click)="ouvrirFormulaireCritere(critere)"
+                        >
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                    }
                   </td>
                 </ng-container>
 
