@@ -75,6 +75,29 @@
 
         </mat-card-content>
 
-      </mat-card>
+  </mat-card>
+
+  @if (authService.hasRole('SUPER_ADMIN')) {
+
+    <mat-card appearance="outlined" class="serie-card">
+
+          <mat-card-content>
+
+            <h2>Gérer les utilisateurs</h2>
+
+            <button
+              mat-flat-button
+              type="button"
+              (click)="moveToAdmin()"
+            >
+              <mat-icon>dataset</mat-icon>
+              {{ labels.look }}
+            </button>
+
+          </mat-card-content>
+
+    </mat-card>
+
+  }
 
 </div>

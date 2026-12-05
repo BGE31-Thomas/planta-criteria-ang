@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
+import { superAdminGuard } from './features/auth/services/authService';
 
 export const routes: Routes = [
 
@@ -73,6 +74,13 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/auth/pages/reset-password/reset-password')
             .then(m => m.ResetPassword)
+    },
+    {
+        path: 'admin/users',
+        loadComponent: () =>
+            import('./admin/pages/users/users')
+            .then(m => m.UsersComponent),
+        canActivate: [authGuard, superAdminGuard]
     }
   
 ];

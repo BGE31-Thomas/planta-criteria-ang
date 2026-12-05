@@ -27,6 +27,7 @@ import { PlantService } from '../../services/PlantService';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { Labels } from '../../../../utils/Labels';
+import { AuthService } from '../../../auth/services/authService';
 
 
 
@@ -52,6 +53,7 @@ export class PlantSearchComponent {
   private readonly plantService = inject(PlantService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly authService = inject(AuthService);
 
   readonly searchControl = new FormControl<string | PlantSearch>('');
 
@@ -134,5 +136,9 @@ export class PlantSearchComponent {
 
   moveToSeries(){
     this.router.navigate(['/series']);
+  }
+
+  moveToAdmin(){
+    this.router.navigate(['/admin/users']);
   }
 }

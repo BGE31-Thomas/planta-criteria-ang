@@ -1,0 +1,76 @@
+.users-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: #777;
+  }
+}
+
+.users-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #00674F;
+  font-weight: 500;
+}
+
+table {
+  width: 100%;
+}
+
+th {
+  font-weight: 600;
+}
+
+td, th {
+  padding: 16px;
+}
+
+.role-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.super-admin-chip {
+  --mdc-chip-elevated-container-color: #e0f2f1;
+  --mdc-chip-label-text-color: #00674F;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 50px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+}
+
+mat-slide-toggle {
+  .mdc-switch__track {
+    opacity: 1;
+  }
+
+  .mdc-switch__handle {
+    border: 1px solid #00674F;
+  }
+}

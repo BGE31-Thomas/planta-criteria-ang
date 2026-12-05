@@ -3,6 +3,20 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Router } from '@angular/router';
+import { CanActivateFn } from '@angular/router';
+
+
+export const superAdminGuard: CanActivateFn = () => {
+
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  if (authService.hasRole('SUPER_ADMIN')) {
+    return true;
+  }
+
+  return router.createUrlTree(['/']);
+};
 
 export interface LoginRequest {
   email: string;
@@ -14,6 +28,7 @@ export interface AuthResponse {
   userId: number;
   email: string;
   username: string;
+  roles?: string[];
 }
 
 @Injectable({
@@ -48,6 +63,21 @@ export class AuthService {
   private readonly apiUrl = `${environment.java_server}/api/auth`;
 
   private expirationTimer: ReturnType<typeof setTimeout> | null = null;
+
+  hasRole(role: string): boolean {
+
+    const roles = this.userState()?.roles ?? [];
+
+    if (roles.includes('SUPER_ADMIN')) {
+      return ['USER', 'ADMIN', 'SUPER_ADMIN'].includes(role);
+    }
+
+    if (roles.includes('ADMIN')) {
+      return ['USER', 'ADMIN'].includes(role);
+    }
+
+    return roles.includes(role);
+  }
 
   startExpirationTimer(): void {
 
@@ -143,7 +173,8 @@ export class AuthService {
       JSON.stringify({
         userId: response.userId,
         email: response.email,
-        username: response.username
+        username: response.username,
+        roles: response.roles
       })
     );
 
