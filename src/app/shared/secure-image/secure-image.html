@@ -1,0 +1,21 @@
+@if (loading()) {
+
+  <span class="image-loading">
+    Chargement de l'image...
+  </span>
+
+} @else if (error()) {
+
+  <span class="image-error">
+    Image indisponible
+  </span>
+
+} @else if (imageUrl(); as url) {
+
+  <img
+    [src]="url"
+    [alt]="alt()"
+    decoding="async"
+  >
+
+}

@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.image-loading {
+  color: #757575;
+  font-size: 0.9rem;
+}
+
+.image-error {
+  color: #b3261e;
+  font-size: 0.9rem;
+}

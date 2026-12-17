@@ -18,6 +18,7 @@ import { ObservationCritere } from '../../../observations/models/ObservationCrit
 import { Source } from '../../../sources/models/Source';
 import { Labels } from '../../../../utils/Labels';
 import { MatButtonModule } from '@angular/material/button';
+import { ObsCritereEdit } from '../../../observations/models/ObsCritereEdit';
 
 @Component({
   selector: 'app-serie-detail',
@@ -168,9 +169,13 @@ export class SerieDetailPage implements OnInit {
     ]);
 
     this.erreur.set(null);
-
+    let obsCritere: ObsCritereEdit = new ObsCritereEdit();
+    obsCritere.observation_id = item.id;
+    obsCritere.critere_id = item.critere.id;
+    obsCritere.statut_id = statutId;
+    obsCritere.slug = item.slug;
     this.observationCritereService
-      .updateStatut(item.id, item.slug, statutId)
+      .updateStatut(obsCritere)
       .pipe(
         finalize(() => {
           this.enregistrement.update(ids =>

@@ -44,5 +44,16 @@ export class ImageService {
     );
   }
 
+  getImageContent(id: number): Observable<Blob> {
+
+    return this.http.get(
+      `${this.imageUrl}/${id}/content`,
+      {
+        responseType: 'blob'
+      }
+    );
+
+  }
+
  
 }

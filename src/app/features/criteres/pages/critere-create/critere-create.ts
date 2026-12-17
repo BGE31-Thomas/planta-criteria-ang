@@ -18,6 +18,7 @@ import { ImageService } from "../../../images/services/imageService";
 import { environment } from "../../../../../environments/environment";
 import { IImage } from "../../../images/models/IImage";
 import { Imago } from "../../../images/models/Image";
+import { SecureImage } from "../../../../shared/secure-image/secure-image";
 
 @Component({
   selector: 'app-critere-create',
@@ -29,7 +30,8 @@ import { Imago } from "../../../images/models/Image";
     MatInputModule,
     MatSelectModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    SecureImage
   ],
   templateUrl: './critere-create.html',
   styleUrl: './critere-create.scss'
