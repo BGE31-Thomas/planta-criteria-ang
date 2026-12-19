@@ -13,7 +13,7 @@ export class ImageService {
   private readonly http = inject(HttpClient);
 
   private readonly baseUrl = environment.java_server + '/api/images/upload/critere/';
-  private readonly imageUrl = environment.java_server + '/api/images/upload/'
+  private readonly imageUrl = environment.java_server + '/api/images/upload'
   
 
   uploadPourCritere(
@@ -39,7 +39,7 @@ export class ImageService {
 
   delete(image: IImage): Observable<void> {
     return this.http.delete<void>(
-      this.imageUrl + image.id,
+      this.imageUrl + '/' + image.id,
       {}
     );
   }

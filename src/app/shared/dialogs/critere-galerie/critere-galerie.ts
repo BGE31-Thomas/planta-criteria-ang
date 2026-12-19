@@ -2,6 +2,7 @@ import {
   Component,
   inject,
   OnInit,
+  SecurityContext,
   signal
 } from '@angular/core';
 
@@ -18,6 +19,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { environment } from '../../../../environments/environment';
 import { ImageService } from '../../../features/images/services/imageService';
 import { IImage } from '../../../features/images/models/IImage';
+import { SecureImage } from '../../secure-image/secure-image';
 
 export interface CritereGalerieData {
   critereId: number;
@@ -31,7 +33,8 @@ export interface CritereGalerieData {
     MatDialogModule,
     MatButtonModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    SecureImage
   ],
   templateUrl: './critere-galerie.html',
   styleUrl: './critere-galerie.scss'
@@ -99,5 +102,19 @@ export class CritereGalerieComponent implements OnInit {
 
   fermer(): void {
     this.dialogRef.close();
+  }
+
+  async toggleFullscreen(event: MouseEvent): Promise<void> {
+    const image = event.currentTarget as HTMLImageElement;
+
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await image.requestFullscreen();
+      }
+    } catch (error) {
+      console.error('Erreur lors du passage en plein écran', error);
+    }
   }
 }

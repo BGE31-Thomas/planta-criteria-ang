@@ -59,10 +59,12 @@
 
         <div class="image-principale">
 
-          <img
-            [src]="getImageUrl(image)"
-            [alt]="image.description || data.organe"
-          >
+          <app-secure-image
+            [imageId]="image.id"
+            [alt]="image.description || 'Image botanique'"
+            (click)="toggleFullscreen($event)"
+            title="Cliquer pour afficher en plein écran"
+          />
 
         </div>
 
