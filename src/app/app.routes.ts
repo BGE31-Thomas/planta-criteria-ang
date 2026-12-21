@@ -11,6 +11,41 @@ export const routes: Routes = [
             .then(m => m.LoginComponent)
     },
     {
+        path: 'auth',
+        children: [
+            {
+                path: 'login',
+                loadComponent: () =>
+                    import('./features/auth/pages/login/login')
+                        .then(m => m.LoginComponent)
+            },
+            {
+                path: 'register',
+                loadComponent: () =>
+                    import('./features/auth/pages/register/register')
+                        .then(m => m.Register)
+            },
+            {
+                path: 'verify',
+                loadComponent: () =>
+                    import('./features/auth/pages/verify/verify')
+                        .then(m => m.Verify)
+            },
+            {
+                path: 'forgot-password',
+                loadComponent: () =>
+                    import('./features/auth/pages/forgot-password/forgot-password')
+                        .then(m => m.ForgotPassword)
+            },
+            {
+                path: 'reset-password',
+                loadComponent: () =>
+                    import('./features/auth/pages/reset-password/reset-password')
+                        .then(m => m.ResetPassword)
+            }
+        ]
+    },
+    {
         path: 'auth/login',
         loadComponent: () =>
         import('./features/auth/pages/login/login')
@@ -50,30 +85,6 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/series/pages/serie-list/serie-list')
             .then(m => m.SerieList)
-    },
-    {
-        path: 'auth/register',
-        loadComponent: () =>
-            import('./features/auth/pages/register/register')
-            .then(m => m.Register)
-    },
-    {
-        path: 'auth/verify',
-        loadComponent: () =>
-            import('./features/auth/pages/verify/verify')
-            .then(m => m.Verify)
-    },
-    {
-        path: 'auth/forgot-password',
-        loadComponent: () =>
-            import('./features/auth/pages/forgot-password/forgot-password')
-            .then(m => m.ForgotPassword)
-    },
-    {
-        path: 'auth/reset-password',
-        loadComponent: () =>
-            import('./features/auth/pages/reset-password/reset-password')
-            .then(m => m.ResetPassword)
     },
     {
         path: 'admin/users',

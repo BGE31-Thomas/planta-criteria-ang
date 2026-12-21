@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Router } from '@angular/router';
 import { CanActivateFn } from '@angular/router';
@@ -41,11 +41,11 @@ export class AuthService {
 
   private readonly router = inject(Router);
 
-  private readonly loginUrl = `${environment.java_server}/api/auth/login`;
-
   private readonly tokenKey = 'tk_id_token';
 
   private readonly userKey = 'tk_current_user';
+
+  private readonly apiUrl = `${environment.apiUrl}`;
 
   // État initial restauré depuis le localStorage.
   private readonly tokenState = signal<string | null>(
@@ -59,8 +59,6 @@ export class AuthService {
   readonly token = this.tokenState.asReadonly();
 
   readonly currentUser = this.userState.asReadonly();
-
-  private readonly apiUrl = `${environment.java_server}/api/auth`;
 
   private expirationTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -149,16 +147,24 @@ export class AuthService {
   /**
    * Connexion à l'API Spring Boot.
    */
-  login(credentials: LoginRequest): Observable<AuthResponse> {
+  login(request: LoginRequest): Observable<AuthResponse> {
 
-    return this.http.post<AuthResponse>(
-      this.loginUrl,
-      credentials
-    ).pipe(
-      tap(response => {
-        this.setSession(response);
-      })
-    );
+    return this.http
+      .get<void>('/api/auth/csrf')
+      .pipe(
+
+        switchMap(() =>
+          this.http.post<AuthResponse>(
+            '/api/auth/login',
+            request
+          )
+        ),
+
+        tap(response => {
+          this.setSession(response);
+        })
+
+      );
   }
 
   /**
@@ -221,7 +227,7 @@ export class AuthService {
     this.tokenState.set(null);
     this.userState.set(null);
 
-    this.router.navigateByUrl('/login', {
+    this.router.navigateByUrl('/auth/login', {
       replaceUrl: true
     });
     this.userState.set(null);

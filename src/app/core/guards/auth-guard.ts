@@ -11,7 +11,7 @@ export const authGuard: CanActivateFn = (state) => {
     return true;
   }
 
-  return router.createUrlTree(['/login'], {
+  return router.createUrlTree(['/auth/login'], {
     queryParams: {
       returnUrl: state.url
     }
