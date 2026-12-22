@@ -7,7 +7,7 @@ import { Source } from '../models/Source';
 
 @Service()
 export class SourceService {
-    private GET_ALL_URL = environment.java_server+'/api/sources';
+    private GET_ALL_URL = `${environment.apiUrl}/sources`; 
     private http = inject(HttpClient);
 
     getAll(): Observable<Source[]> {

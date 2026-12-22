@@ -11,7 +11,7 @@ import { ISerieDetail } from '../interfaces/ISerieDetail';
 
 @Injectable({ providedIn: 'root' })
 export class SerieService {
-    private GET_ALL_URL = environment.java_server+'/api/series';
+    private GET_ALL_URL = `${environment.apiUrl}/series`;
     private http = inject(HttpClient);
 
     getAllByUser(): Observable<SerieUpdEdit[]> {

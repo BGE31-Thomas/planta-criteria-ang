@@ -1,4 +1,4 @@
-import { ApplicationConfig, LOCALE_ID } from '@angular/core';
+import { ApplicationConfig, inject, LOCALE_ID, provideAppInitializer } from '@angular/core';
 import {
   provideHttpClient,
   withInterceptors
@@ -12,6 +12,7 @@ import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/cor
 import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 import { MAT_SNACK_BAR_DATA, MatSnackBarRef } from '@angular/material/snack-bar';
+import { AuthService } from './features/auth/services/authService';
 
 registerLocaleData(localeFr, 'fr-FR');
 
@@ -20,6 +21,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(
       withInterceptors([authInterceptor])
+    ),
+    provideAppInitializer(() =>
+      inject(AuthService).restoreSession()
     ),
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'fr-FR' },

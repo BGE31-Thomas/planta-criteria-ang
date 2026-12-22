@@ -17,7 +17,6 @@ import { Labels } from "../../../../utils/Labels";
 import { ImageService } from "../../../images/services/imageService";
 import { environment } from "../../../../../environments/environment";
 import { IImage } from "../../../images/models/IImage";
-import { Imago } from "../../../images/models/Image";
 import { SecureImage } from "../../../../shared/secure-image/secure-image";
 
 @Component({
@@ -99,12 +98,9 @@ export class CritereCreate implements OnInit, OnDestroy {
   readonly tailleMaxImage = 10 * 1024 * 1024;
 
   // Images déjà présentes sur le serveur
-  readonly imagesExistantes = signal<IImage[]>([]);
+  readonly imagesExistantes = signal<IImage[]>([]);;
 
-  // URL de base du serveur
-  readonly imageBaseUrl = environment.java_server;
-
-  private readonly imageUrl = environment.java_server + '/uploads/images'
+  private readonly imageUrl = `${environment.apiUrl}/uploads/images`; 
 
   ouvrirFormulaireCritere(): void {
     this.formulaireCritereOuvert.set(true);

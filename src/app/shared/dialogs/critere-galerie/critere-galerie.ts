@@ -2,7 +2,6 @@ import {
   Component,
   inject,
   OnInit,
-  SecurityContext,
   signal
 } from '@angular/core';
 
@@ -56,8 +55,6 @@ export class CritereGalerieComponent implements OnInit {
 
   readonly erreur = signal<string | null>(null);
 
-  readonly imageBaseUrl = environment.java_server;
-
   ngOnInit(): void {
     this.chargerImages();
   }
@@ -93,7 +90,7 @@ export class CritereGalerieComponent implements OnInit {
   }
 
   getImageUrl(image: IImage): string {
-    return `${this.imageBaseUrl}/uploads/images/${image.chemin}`;
+    return `${environment.apiUrl}/uploads/images/${image.chemin}`;
   }
 
   selectionnerImage(image: IImage): void {

@@ -46,12 +46,6 @@ export const routes: Routes = [
         ]
     },
     {
-        path: 'auth/login',
-        loadComponent: () =>
-        import('./features/auth/pages/login/login')
-            .then(m => m.LoginComponent)
-    },
-    {
         path: 'plants/search',
         canActivate: [authGuard],
         loadComponent: () =>

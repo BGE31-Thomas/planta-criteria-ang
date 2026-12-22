@@ -13,7 +13,7 @@ export class AdminService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = environment.java_server + '/api/admin/users';
+  private apiUrl = `${environment.apiUrl}/admin/users`;
 
   /**
    * Récupération des utilisateurs

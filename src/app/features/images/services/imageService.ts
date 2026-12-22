@@ -12,8 +12,8 @@ export class ImageService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly baseUrl = environment.java_server + '/api/images/upload/critere/';
-  private readonly imageUrl = environment.java_server + '/api/images/upload'
+  private readonly baseUrl = `${environment.apiUrl}/images/upload/critere/`;
+  private readonly imageUrl = `${environment.apiUrl}/images/upload`
   
 
   uploadPourCritere(

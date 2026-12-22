@@ -9,7 +9,7 @@ import { SerieUpdEdit } from '../../series/models/SerieUpdEdit';
 
 @Service()
 export class ObservationService {
-    private GET_ALL_URL = environment.java_server+'/api/observations';
+    private GET_ALL_URL = `${environment.apiUrl}/observations`; 
     private http = inject(HttpClient);
 
     add(observation: ObservationUpdEdit): Observable<ObservationUpdEdit> {

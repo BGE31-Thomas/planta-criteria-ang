@@ -10,7 +10,7 @@ import { IPlantSearch } from '../interfaces/IPlantSearch';
 @Service()
 export class PlantService {
 
-  private readonly GET_ALL_URL = environment.java_server + '/api/plants';
+  private readonly GET_ALL_URL = `${environment.apiUrl}/plants`; 
 
   private readonly http = inject(HttpClient);
 

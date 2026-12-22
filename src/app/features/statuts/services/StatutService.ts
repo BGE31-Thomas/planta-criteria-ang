@@ -7,7 +7,7 @@ import { IStatut } from '../models/IStatut';
 
 @Injectable({ providedIn: 'root' })
 export class StatutService {
-    private GET_ALL_URL = environment.java_server+'/api/statuts';
+    private GET_ALL_URL = `${environment.apiUrl}/statuts`; 
     private http = inject(HttpClient);
 
     getAll(): Observable<Statut[]> {

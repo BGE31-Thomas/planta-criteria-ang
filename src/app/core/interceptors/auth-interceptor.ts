@@ -1,4 +1,5 @@
 import { inject } from '@angular/core';
+
 import { DOCUMENT } from '@angular/common';
 
 import {
@@ -6,84 +7,125 @@ import {
   HttpErrorResponse
 } from '@angular/common/http';
 
-import { catchError, throwError } from 'rxjs';
+import {
+  from,
+  switchMap,
+  catchError,
+  throwError
+} from 'rxjs';
 
-import { environment } from '../../../environments/environment';
 import { AuthService } from '../../features/auth/services/authService';
 
 export const authInterceptor: HttpInterceptorFn = (
   request,
   next
 ) => {
-
-  const authService = inject(AuthService);
+  console.log('INTERCEPTEUR JWT :', request.method, request.url);
   const document = inject(DOCUMENT);
-
-  const apiUrl = new URL(
-    environment.java_server,
-    document.baseURI
-  );
 
   const requestUrl = new URL(
     request.url,
     document.baseURI
   );
 
-  const apiPath = apiUrl.pathname.replace(/\/+$/, '');
+  const apiUrl = new URL(
+    '/api',
+    document.baseURI
+  );
 
   const isApiRequest =
     requestUrl.origin === apiUrl.origin &&
-    (
-      requestUrl.pathname === apiPath ||
-      requestUrl.pathname.startsWith(`${apiPath}/`)
-    );
+    requestUrl.pathname.startsWith('/api/');
 
-  // Ne jamais transmettre le JWT à une API externe
   if (!isApiRequest) {
     return next(request);
   }
 
   const publicAuthPaths = [
-    `${apiPath}/auth/login`,
-    `${apiPath}/auth/register`,
-    `${apiPath}/auth/verify`,
-    `${apiPath}/auth/password/forgot`,
-    `${apiPath}/auth/password/reset`
+    '/api/auth/login',
+    '/api/auth/register',
+    '/api/auth/verify',
+    '/api/auth/csrf',
+    '/api/auth/refresh',
+    '/api/auth/logout',
+    '/api/auth/forgot-password',
+    '/api/auth/reset-password',
+    '/api/auth/password/forgot',
+    '/api/auth/password/reset'
   ];
 
-  // Pas de JWT sur les routes publiques
   if (publicAuthPaths.includes(requestUrl.pathname)) {
     return next(request);
   }
 
-  const token = localStorage.getItem('tk_id_token');
+  const authService = inject(AuthService);
 
-  if (!token) {
-    return next(request);
-  }
+  return from(authService.getValidSession()).pipe(
 
-  const authenticatedRequest = request.clone({
-    setHeaders: {
-      Authorization: `Bearer ${token}`
-    }
-  });
+    switchMap(session => {
+      console.log('SESSION DISPONIBLE :', !!session);
+      if (!session) {
 
-  return next(authenticatedRequest).pipe(
-
-    catchError((error: HttpErrorResponse) => {
-
-      if (
-        error.status === 401 &&
-        localStorage.getItem('tk_id_token') === token
-      ) {
-
-        authService.logout();
-
+        return throwError(() =>
+          new HttpErrorResponse({
+            status: 401,
+            statusText: 'Session invalide',
+            url: request.url
+          })
+        );
       }
 
-      return throwError(() => error);
+      const authenticatedRequest = request.clone({
+        setHeaders: {
+          Authorization: `Bearer ${session.token}`
+        }
+      });
 
+      return next(authenticatedRequest).pipe(
+
+        catchError((error: unknown) => {
+
+          if (
+            !(error instanceof HttpErrorResponse) ||
+            error.status !== 401
+          ) {
+
+            return throwError(() => error);
+          }
+
+          return from(
+            authService.recoverSession(session)
+          ).pipe(
+
+            switchMap(renewedSession => {
+
+              if (!renewedSession) {
+
+                return throwError(() => error);
+              }
+
+              // Ne pas rejouer automatiquement
+              // les opérations d'écriture
+              if (
+                request.method !== 'GET' &&
+                request.method !== 'HEAD'
+              ) {
+
+                return throwError(() => error);
+              }
+
+              return next(
+                request.clone({
+                  setHeaders: {
+                    Authorization:
+                      `Bearer ${renewedSession.token}`
+                  }
+                })
+              );
+            })
+          );
+        })
+      );
     })
-
   );
 };

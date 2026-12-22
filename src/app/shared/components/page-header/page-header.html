@@ -1,1 +1,35 @@
-<p>page-header works!</p>
+<mat-toolbar class="app-header">
+
+  <div class="app-title">
+    <mat-icon>eco</mat-icon>
+    <span>Planta-criteria</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  @if (authService.isAuthenticated()) {
+
+    <div class="user-info">
+
+      <mat-icon>account_circle</mat-icon>
+
+      <span class="username">
+        {{ authService.currentUser()?.username }}
+      </span>
+
+    </div>
+
+    <button
+      mat-stroked-button
+      class="logout-button"
+      [disabled]="deconnexionEnCours()"
+      (click)="logout()">
+
+      <mat-icon>logout</mat-icon>
+      Déconnexion
+
+    </button>
+
+  }
+
+</mat-toolbar>

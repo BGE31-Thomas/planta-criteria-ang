@@ -7,13 +7,12 @@ import { ObsCritereEdit } from "../models/ObsCritereEdit";
 
 @Service()
 export class ObservationCritereService {
-    private GET_ALL_URL = environment.java_server+'/api/observationsCritere';
+    private GET_ALL_URL = `${environment.apiUrl}/observationsCritere`; 
     private http = inject(HttpClient);
 
     updateStatut(
           obsCritereEdit: ObsCritereEdit
         ): Observable<ObservationCritere> {
-
           return this.http.put<ObservationCritere>(
             `${this.GET_ALL_URL}/statut`, obsCritereEdit
           );

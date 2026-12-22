@@ -11,7 +11,7 @@ import { ICritere } from '../interfaces/ICritere';
 @Service()
 export class CritereService {
 
-    private GET_ALL_URL = environment.java_server+'/api/criteres';
+    private GET_ALL_URL = `${environment.apiUrl}/criteres`; 
     private http = inject(HttpClient);
 
     getAllByPlant(plante: Plant): Observable<Critere[]> {
