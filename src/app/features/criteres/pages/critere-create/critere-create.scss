@@ -210,3 +210,12 @@ mat-form-field {
 .image-item img{
   width:30%;
 }
+
+.mat-mdc-option{
+  background-color: white !important;
+}
+
+.mat-mdc-option:hover{
+  background-color: #00674F !important;
+  color: white;
+}

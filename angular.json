@@ -63,6 +63,13 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "src/proxy.conf.json",
+            "headers": {
+              "Referrer-Policy": "no-referrer",
+              "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-attr 'none'; img-src 'self' blob: data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' ws://localhost:4200 https://geo.api.gouv.fr; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self';"
+            }
+          },
           "configurations": {
             "production": {
               "buildTarget": "planta-criteria-ang:build:production"

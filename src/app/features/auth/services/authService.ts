@@ -46,7 +46,7 @@ export class AuthService {
 
   private readonly userKey = 'tk_current_user';
 
-  /* private readonly apiUrl = `${environment.apiUrl}`; */
+  private readonly apiUrl = `${environment.apiUrl}`;
 
   // État initial restauré depuis le localStorage.
   private readonly tokenState = signal<string | null>(
@@ -582,14 +582,14 @@ export class AuthService {
 
   forgotPassword(email: string) {
     return this.http.post<{ message: string }>(
-      `/api/auth/forgot-password`,
+      `${this.apiUrl}/auth/forgot-password`,
       { email }
     );
   }
 
   resetPassword(token: string, password: string) {
     return this.http.post<{ message: string }>(
-      `/api/auth/reset-password`,
+      `${this.apiUrl}/auth/reset-password`,
       { token, password }
     );
   }
