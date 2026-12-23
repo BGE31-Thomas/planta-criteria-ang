@@ -1,7 +1,6 @@
 import { Critere } from "../../criteres/models/critere";
 import { Statut } from "../../statuts/models/Statut";
 import { IObservationCritere } from "../interfaces/IObservationCritere";
-import * as CryptoJS from 'crypto-js';
 
 
 export class ObservationCritere {
@@ -16,7 +15,7 @@ export class ObservationCritere {
         copy.id = this.id;
         copy.critere = this.critere.copy();
         copy.statut = this.statut.copy();
-        copy.slug = CryptoJS.SHA256(this.id.toString()).toString(CryptoJS.enc.Hex);
+        copy.slug = this.slug;
 
         return copy;
     }
@@ -27,7 +26,7 @@ export class ObservationCritere {
         observationCritere.id = data.id;
         observationCritere.critere = Critere.fromJson(data.critere);
         observationCritere.statut = Statut.fromJson(data.statut);
-        observationCritere.slug = CryptoJS.SHA256(data.id.toString()).toString(CryptoJS.enc.Hex);
+        observationCritere.slug = data.slug;
 
         return observationCritere;
     }
